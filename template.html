@@ -1797,11 +1797,17 @@ function glossOf(s){
   if(s.length === 1 && KANJI_INFO[s]) return KANJI_INFO[s].m.split(',')[0];
   const m = seenRunMeanings().get(s);
   if(m) return m;
-  const w = VOCAB_DATA.find(x => x.k === s);
+  const w = VOCAB_DATA.find(x => x.k === s)
+    || VOCAB_DATA.filter(x => x.k && x.k.includes(s)).sort((a, b) => a.k.length - b.k.length)[0];   // 風呂 -> お風呂
   return w ? w.e : '';
 }
-function kanjiInfo(s){ const g = glossOf(s); return g ? `${s} · ${capFirst(g)}` : s; }
-function wordInfo(w){ const h = w.h.split('/')[0]; return `${w.k && w.k !== h ? h + ' · ' : ''}${capFirst(w.e)}`; }
+// Full facts for a square: kanji, reading, meaning. Whichever one is the square's own label is left out when shown.
+function kanjiFull(s, r){
+  let h = r;
+  if(!h){ const rs = [...validReadingsFor(s)]; h = rs.slice(0, 2).join(' / '); }
+  return {k: s, h, e: capFirst(glossOf(s))};
+}
+function wordFull(w){ return {k: w.k || '', h: w.h.split('/')[0], e: capFirst(w.e)}; }
 function buildK2HQuestion(word){
   const runs = kanjiRuns(word);
   if(!runs.length) return null;
@@ -1825,7 +1831,7 @@ function buildK2HQuestion(word){
           .sort((a, b) => b.score - a.score).slice(0, 3).map(x => x.c);
         return {
           kind: 'k2h', tag: 'KANJI', prompt: run.s, run, word,
-          options: [{label: answer, correct: true, info: kanjiInfo(run.s)}, ...picks.map(c => ({label: c.r, correct: false, info: kanjiInfo(c.s)}))],
+          options: [{label: answer, correct: true, full: kanjiFull(run.s, answer)}, ...picks.map(c => ({label: c.r, correct: false, full: kanjiFull(c.s, c.r)}))],
           feedback: kanjiFeedback(word, run)
         };
       }
@@ -1850,12 +1856,12 @@ function buildH2KQuestion(word){
   const L = kanjiLen(word);
   const byCloseness = list => shuffle(list).sort((a, b) => Math.abs(kanjiLen(a) - L) - Math.abs(kanjiLen(b) - L));
   const used = new Set([word.k]);
-  const options = [{label: word.k, correct: true, info: wordInfo(word)}];
+  const options = [{label: word.k, correct: true, full: wordFull(word)}];
   const take = list => {
     for(const w2 of list){
       if(options.length >= 4) break;
       if(used.has(w2.k)) continue;
-      used.add(w2.k); options.push({label: w2.k, correct: false, info: wordInfo(w2)});
+      used.add(w2.k); options.push({label: w2.k, correct: false, full: wordFull(w2)});
     }
   };
   take(byCloseness(seen.filter(w2 => skeleton(w2) === skel)));              // 1. same kana frame
@@ -1943,7 +1949,7 @@ function buildK2EQuestion(word){            // kanji -> English meaning
     if(cands.length < 3) continue;
     const picks = shuffle(cands).slice(0, 3);
     return {kind:'k2e', tag:'KANJI', prompt:run.s, run, word,
-      options:[{label:ans, correct:true, info:run.s}, ...picks.map(c => ({label:c.m, correct:false, info:c.s}))], feedback:kanjiFeedback(word, run)};
+      options:[{label:ans, correct:true, full:kanjiFull(run.s, run.r[0])}, ...picks.map(c => ({label:c.m, correct:false, full:kanjiFull(c.s)}))], feedback:kanjiFeedback(word, run)};
   }
   return null;
 }
@@ -1961,7 +1967,7 @@ function buildE2KQuestion(word){            // English meaning -> kanji
     const picks = mergePicks(lk, cands);
     if(picks.length < 3) continue;
     return {kind:'e2k', tag:'ENGLISH', prompt:ans, run, word,
-      options:[{label:run.s, correct:true, info:kanjiInfo(run.s)}, ...picks.slice(0, 3).map(s => ({label:s, correct:false, info:kanjiInfo(s)}))], feedback:kanjiFeedback(word, run)};
+      options:[{label:run.s, correct:true, full:kanjiFull(run.s, run.r[0])}, ...picks.slice(0, 3).map(s => ({label:s, correct:false, full:kanjiFull(s)}))], feedback:kanjiFeedback(word, run)};
   }
   return null;
 }
@@ -1980,7 +1986,7 @@ function buildR2KQuestion(word){            // reading -> kanji
     const picks = mergePicks(lk, cands);
     if(picks.length < 3) continue;
     return {kind:'r2k', tag:'KANA', prompt:reading, run, word,
-      options:[{label:run.s, correct:true, info:kanjiInfo(run.s)}, ...picks.slice(0, 3).map(s => ({label:s, correct:false, info:kanjiInfo(s)}))], feedback:kanjiFeedback(word, run)};
+      options:[{label:run.s, correct:true, full:kanjiFull(run.s, reading)}, ...picks.slice(0, 3).map(s => ({label:s, correct:false, full:kanjiFull(s)}))], feedback:kanjiFeedback(word, run)};
   }
   return null;
 }
@@ -2042,7 +2048,7 @@ function renderMC(){
     else speakBtn.classList.add('hidden');
     options = shuffle([word, ...pickMCDistractors(word, dir, 3)])
       .map(w2 => ({label: optionLabel(w2, dir), correct: w2.id === word.id,
-        info: dir !== 'jp-en' ? capFirst(w2.e) : ((w2.k && w2.k !== w2.h.split('/')[0]) ? `${w2.k} · ${w2.h.split('/')[0]}` : w2.h.split('/')[0])}));
+        full: wordFull(w2)}));
   }
 
   const choicesEl = document.getElementById('mc-choices');
@@ -2073,11 +2079,13 @@ function renderMC(){
         fbEl.children[1].textContent = q.feedback[1];
         if(q.kind !== 'h2k'){ speakBtn.classList.remove('hidden'); speakBtn.onclick = ()=>speak(word.k||word.h); }
       }
-      cells.forEach((c, i)=>{                      // say what every square is, right or wrong
-        if(!options[i].info) return;
+      cells.forEach((c, i)=>{                      // say what every square is, right or wrong: whatever its label isn't
+        const o = options[i], f = o.full;
+        const text = o.info || (f ? [...new Set([f.k, f.h, f.e].filter(v => v && v !== o.label && !o.label.toLowerCase().includes(v.toLowerCase())))].join(' · ') : '');
+        if(!text) return;
         const tag = document.createElement('div');
         tag.className = 'opt-info';
-        tag.textContent = options[i].info;
+        tag.textContent = text;
         c.appendChild(tag);
       });
       document.getElementById('mc-next').classList.remove('invisible');
