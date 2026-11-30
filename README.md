@@ -37,13 +37,18 @@ session history.
 ## Updating the vocab list
 
 Every build **pulls the live sheet** from the private `japanese-n5-tutor`
-repo first, so it can't be made from a stale snapshot. The token is read from
-the `GITHUB_TOKEN` environment variable (it's never stored in this public
-repo):
+repo first, so it can't be made from a stale snapshot. Preferred access: attach
+the tutoring repo through Claude's GitHub connection (push access), `git clone`
+it next to this one, and just run the build — it does `git pull --ff-only` in the
+clone (found via `--tutor-dir`, `$TUTOR_REPO_DIR`, `../japanese-n5-tutor` or
+`/home/claude/japanese-n5-tutor`), checks it is level with origin, and reads the
+sheet from there. No token needed.
 
 ```bash
 pip install openpyxl --break-system-packages   # first time only
-GITHUB_TOKEN=<token> python3 build.py          # pull latest sheet, rebuild
+python3 build.py                                # pull via the clone, rebuild
+python3 build.py --tutor-dir /path/to/clone     # clone is somewhere else
+GITHUB_TOKEN=<token> python3 build.py           # fallback if there's no clone: API pull
 ```
 
 The build prints what changed since the previous one — new/removed words,
@@ -52,9 +57,11 @@ shows when the sheet was last synced (`786 words · sheet synced 2026-10-05`).
 Then commit and push `index.html`, `vocab_data.json` and the `.xlsx` snapshot
 to this repo.
 
-Without a token, `build.py` falls back to the local `.xlsx` and warns that it
-may be stale (`--no-pull` does that on purpose; `--xlsx` / `--json` build
-from a specific file). The token is in the tutoring repo's `github_access.md`.
+With neither a clone nor a token, `build.py` falls back to the local `.xlsx` and
+warns that it may be stale (`--no-pull` does that on purpose; `--xlsx` / `--json`
+build from a specific file). If a pull is attempted and fails, the build stops
+instead of silently using the old sheet. The token (never stored in this public
+repo) is only the fallback.
 
 GitHub Pages redeploys automatically on push — the next time your phone has
 a connection and opens the app, it'll pull the update; if you're offline,
@@ -398,7 +405,7 @@ once ~24–38 words later — so misses get reinforced within the same session.
 | `service-worker.js` | Caches the app for offline use after the first load. |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-512-maskable.png`, `favicon-32.png` | App icons. |
 | `template.html` | HTML/CSS/JS shell with a data placeholder — source for `build.py`. |
-| `build.py` | Pulls the live sheet from the tutoring repo (needs `GITHUB_TOKEN`) and regenerates `index.html`; prints what changed. |
+| `build.py` | Pulls the live sheet from the tutoring repo (git clone, or `GITHUB_TOKEN` fallback) and regenerates `index.html`; prints what changed. |
 | `kanji_tools.py` | Lines each kanji run up with its reading and validates the kanji tables against the sheet; used by `build.py`. |
 | `kanji_info.txt` | Meaning, kun and on readings for every kanji in the list (the "Kanji ↔ reading" questions). |
 | `lookalikes.txt` | Visually similar kanji used for made-up options in kana → kanji questions. |

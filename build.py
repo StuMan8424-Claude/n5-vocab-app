@@ -6,16 +6,25 @@ Regenerates index.html (a single, self-contained, offline-capable HTML file)
 by embedding the current vocabulary list into template.html.
 
 By default it PULLS THE LIVE SHEET from the private tutoring repo first, so a
-build is never made from a stale snapshot. The token is read from the
-GITHUB_TOKEN environment variable (never stored in this public repo):
+build is never made from a stale snapshot. Two ways, tried in this order:
 
-    GITHUB_TOKEN=<token> python3 build.py          # pull latest sheet, rebuild
+ 1. A git clone of the tutoring repo (the preferred access: attach the repo
+    through Claude's GitHub connection with push access and clone it - no token
+    needed). The build runs `git pull --ff-only` in the clone and reads the sheet
+    from it. It looks in --tutor-dir, $TUTOR_REPO_DIR, then ../japanese-n5-tutor
+    and ~/japanese-n5-tutor / /home/claude/japanese-n5-tutor.
+ 2. Fallback: the GitHub API with a token in the GITHUB_TOKEN environment
+    variable (never stored in this public repo).
+
+    python3 build.py                                # pull via the clone, rebuild
+    GITHUB_TOKEN=<token> python3 build.py           # no clone: pull via the API
+    python3 build.py --tutor-dir /path/to/clone     # clone somewhere else
     python3 build.py --no-pull                      # use the local .xlsx as-is
     python3 build.py --xlsx some_sheet.xlsx         # build from a specific file
     python3 build.py --json vocab_data.json         # build from an extracted export
 
-Without a token and without --no-pull / --xlsx it falls back to the local
-snapshot and says so loudly.
+With neither a clone nor a token (and no --no-pull / --xlsx) it falls back to the
+local snapshot and says so loudly.
 
 After building it prints what changed versus the previous vocab_data.json:
 new / removed words, words newly marked learned, edited meanings.
@@ -30,6 +39,8 @@ Requires: openpyxl (only when reading an .xlsx)
     pip install openpyxl --break-system-packages
 """
 import argparse
+import subprocess
+import shutil
 import json
 import os
 import re
@@ -215,6 +226,38 @@ def pull_sheet(repo, sheet_path, token, dest):
     return info
 
 
+def find_tutor_clone(explicit):
+    """The tutoring repo's git clone, if one can be found."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    cands = [explicit, os.environ.get("TUTOR_REPO_DIR"), os.path.join(here, "..", "japanese-n5-tutor"),
+             os.path.expanduser("~/japanese-n5-tutor"), "/home/claude/japanese-n5-tutor"]
+    for c in cands:
+        if c and os.path.isdir(os.path.join(c, ".git")):
+            return os.path.abspath(c)
+    return None
+
+
+def _git(clone, *args):
+    r = subprocess.run(["git", "-C", clone, *args], capture_output=True, text=True, timeout=120)
+    if r.returncode:
+        raise RuntimeError(f"git {' '.join(args)}: {(r.stderr or r.stdout).strip()}")
+    return r.stdout.strip()
+
+
+def pull_from_clone(clone, sheet_path, dest):
+    """Fast-forward the tutoring clone, check it is level with origin, copy the sheet out."""
+    _git(clone, "pull", "--ff-only", "-q")
+    behind = _git(clone, "rev-list", "--count", "HEAD..@{u}")
+    if behind != "0":
+        raise RuntimeError(f"clone is {behind} commit(s) behind origin after pulling")
+    src = os.path.join(clone, sheet_path)
+    if not os.path.exists(src):
+        raise RuntimeError(f"{sheet_path} is not in {clone}")
+    shutil.copyfile(src, dest)
+    sha, date = (_git(clone, "log", "-1", "--format=%h %cs", "--", sheet_path).split() + [None, None])[:2]
+    return {"date": date, "sha": sha}
+
+
 # ---------- change report ----------
 def report_changes(old, new):
     if not old:
@@ -243,6 +286,7 @@ def main():
     ap.add_argument("--xlsx", help="Build from this .xlsx (no pull)")
     ap.add_argument("--json", help="Build from an extracted vocab_data.json (no pull)")
     ap.add_argument("--no-pull", action="store_true", help="Use the local .xlsx without pulling the live sheet")
+    ap.add_argument("--tutor-dir", help="Git clone of the tutoring repo to pull the sheet from (default: auto-detect)")
     ap.add_argument("--repo", default=DEFAULT_REPO, help=f"Tutoring repo to pull from (default {DEFAULT_REPO})")
     ap.add_argument("--sheet-path", default=DEFAULT_SHEET_PATH, help="Path of the sheet inside that repo")
     ap.add_argument("--out", default=OUTPUT_PATH, help="Output HTML path (default: index.html)")
@@ -254,24 +298,45 @@ def main():
 
     if args.json:
         words, src = load_from_json(args.json), args.json
-    elif args.xlsx or args.no_pull or not token:
+    elif args.xlsx or args.no_pull:
         path = args.xlsx or DEFAULT_XLSX
         if not os.path.exists(path):
-            sys.exit(f"No local sheet found ({path}). Set GITHUB_TOKEN to pull the live one, or pass --xlsx / --json.")
-        if not args.xlsx and not args.no_pull:
-            print("!! GITHUB_TOKEN is not set - building from the LOCAL snapshot, which may be stale. "
-                  "Set it to pull the live sheet.", file=sys.stderr)
+            sys.exit(f"No local sheet found ({path}). Pass --xlsx / --json, or drop --no-pull to pull the live one.")
         words, src = load_from_xlsx(path), path
         mtime = datetime.fromtimestamp(os.path.getmtime(path), timezone.utc).strftime("%Y-%m-%d")
         sheet_info = {"date": None, "sha": None, "local": mtime}
     else:
-        try:
-            sheet_info = pull_sheet(args.repo, args.sheet_path, token, DEFAULT_XLSX)
-        except Exception as e:
-            sys.exit(f"Could not pull the live sheet from {args.repo}: {e}\n"
-                      "Fix the token/network, or use --no-pull to build from the local snapshot deliberately.")
-        words, src = load_from_xlsx(DEFAULT_XLSX), f"{args.repo}:{args.sheet_path}"
-        print(f"Pulled live sheet (commit {sheet_info.get('sha')}, {sheet_info.get('date')}).")
+        clone = find_tutor_clone(args.tutor_dir)
+        pulled, errors = False, []
+        if clone:
+            try:
+                sheet_info = pull_from_clone(clone, args.sheet_path, DEFAULT_XLSX)
+                words, src = load_from_xlsx(DEFAULT_XLSX), f"{clone}:{args.sheet_path}"
+                print(f"Pulled live sheet via git clone {clone} (commit {sheet_info.get('sha')}, {sheet_info.get('date')}).")
+                pulled = True
+            except Exception as e:
+                errors.append(f"clone {clone}: {e}")
+        if not pulled and token:
+            try:
+                sheet_info = pull_sheet(args.repo, args.sheet_path, token, DEFAULT_XLSX)
+                words, src = load_from_xlsx(DEFAULT_XLSX), f"{args.repo}:{args.sheet_path}"
+                print(f"Pulled live sheet via the GitHub API (commit {sheet_info.get('sha')}, {sheet_info.get('date')}).")
+                pulled = True
+            except Exception as e:
+                errors.append(f"API: {e}")
+        if not pulled:
+            if errors:
+                sys.exit("Could not pull the live sheet:\n  " + "\n  ".join(errors) +
+                         "\nFix that, or use --no-pull to build from the local snapshot deliberately.")
+            path = DEFAULT_XLSX
+            if not os.path.exists(path):
+                sys.exit(f"No tutoring-repo clone, no GITHUB_TOKEN and no local sheet ({path}). Attach and clone "
+                         f"{args.repo}, or set GITHUB_TOKEN, or pass --xlsx / --json.")
+            print("!! No tutoring-repo clone found and GITHUB_TOKEN is not set - building from the LOCAL snapshot, "
+                  "which may be stale. Clone the tutoring repo (see --tutor-dir) or set a token.", file=sys.stderr)
+            words, src = load_from_xlsx(path), path
+            mtime = datetime.fromtimestamp(os.path.getmtime(path), timezone.utc).strftime("%Y-%m-%d")
+            sheet_info = {"date": None, "sha": None, "local": mtime}
 
     if not words:
         sys.exit(f"No words loaded from {src} - nothing to build.")
