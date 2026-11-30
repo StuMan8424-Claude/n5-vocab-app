@@ -419,3 +419,6 @@ once ~24–38 words later — so misses get reinforced within the same session.
 - All progress is stored in that browser's local storage on that device
   only — nothing syncs anywhere, and clearing Safari's site data for this
   app will reset it.
+
+### Answer info in multiple choice
+After you answer, every square shows what it is: a kanji string or word shows its meaning (and reading), an English answer shows the kanji/word it belongs to, and made-up kanji show "Not a word" (with the look-alike's meaning). The line's space is reserved up front so answers never resize.
