@@ -9040,7 +9040,7 @@
   "e": "Bath; bathtub",
   "cat": "Around the House",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "お風呂|おふろ",
   "rn": [
    {
@@ -9073,7 +9073,7 @@
   "e": "Shower",
   "cat": "Around the House",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "シャワー|シャワー"
  },
  {
@@ -9103,7 +9103,7 @@
   "e": "Toilet; bathroom",
   "cat": "Around the House",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "トイレ|トイレ"
  },
  {
@@ -9113,7 +9113,7 @@
   "e": "Bed",
   "cat": "Around the House",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "ベッド|ベッド"
  },
  {
@@ -9123,7 +9123,7 @@
   "e": "Corridor; hallway",
   "cat": "Around the House",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "廊下|ろうか",
   "rn": [
    {
@@ -9161,7 +9161,7 @@
   "e": "Cleaning",
   "cat": "Around the House",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "掃除|そうじ",
   "rn": [
    {
@@ -9199,7 +9199,7 @@
   "e": "Laundry; washing",
   "cat": "Around the House",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "洗濯|せんたく",
   "rn": [
    {
@@ -9317,7 +9317,7 @@
   "e": "Voice",
   "cat": "Body Parts",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "声|こえ",
   "rn": [
    {
@@ -9336,7 +9336,7 @@
   "e": "Teeth",
   "cat": "Body Parts",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "歯|は",
   "rn": [
    {
@@ -9639,7 +9639,7 @@
   "e": "Black tea",
   "cat": "Food & Drink",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "紅茶|こうちゃ",
   "rn": [
    {
@@ -9658,7 +9658,7 @@
   "e": "Shopping",
   "cat": "Food & Drink",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "買い物|かいもの",
   "rn": [
    {
@@ -9941,7 +9941,7 @@
   "e": "Yes",
   "cat": "General",
   "type": "Expression",
-  "learned": false,
+  "learned": true,
   "id": "はい|はい"
  },
  {
@@ -9961,7 +9961,7 @@
   "e": "Elevator",
   "cat": "General",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "エレベーター|エレベーター"
  },
  {
@@ -10222,7 +10222,7 @@
   "e": "Umbrella",
   "cat": "General",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "傘|かさ",
   "rn": [
    {
@@ -10279,7 +10279,7 @@
   "e": "Photo",
   "cat": "General",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "写真|しゃしん",
   "rn": [
    {
@@ -10298,7 +10298,7 @@
   "e": "Postage stamp",
   "cat": "General",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "切手|きって",
   "rn": [
    {
@@ -10317,7 +10317,7 @@
   "e": "Ticket",
   "cat": "General",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "切符|きっぷ",
   "rn": [
    {
@@ -10416,7 +10416,7 @@
   "e": "Problem; question",
   "cat": "General",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "問題|もんだい",
   "rn": [
    {
@@ -10822,7 +10822,7 @@
   "e": "Time",
   "cat": "General",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "時間|じかん",
   "rn": [
    {
@@ -11251,7 +11251,7 @@
   "e": "Luggage; baggage",
   "cat": "General",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "荷物|にもつ",
   "rn": [
    {
@@ -11289,7 +11289,7 @@
   "e": "Medicine",
   "cat": "General",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "薬|くすり",
   "rn": [
    {
@@ -11384,7 +11384,7 @@
   "e": "Question",
   "cat": "General",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "質問|しつもん",
   "rn": [
    {
@@ -11460,7 +11460,7 @@
   "e": "Key",
   "cat": "General",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "鍵|かぎ",
   "rn": [
    {
@@ -11625,7 +11625,7 @@
   "e": "Hotel",
   "cat": "Places",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "ホテル|ホテル"
  },
  {
@@ -11712,7 +11712,7 @@
   "e": "Exit",
   "cat": "Places",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "出口|でぐち",
   "rn": [
    {
@@ -11811,7 +11811,7 @@
   "e": "Country",
   "cat": "Places",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "国|くに",
   "rn": [
    {
@@ -11830,7 +11830,7 @@
   "e": "Subway",
   "cat": "Places",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "地下鉄|ちかてつ",
   "rn": [
    {
@@ -11982,7 +11982,7 @@
   "e": "Bridge",
   "cat": "Places",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "橋|はし",
   "rn": [
    {
@@ -12039,7 +12039,7 @@
   "e": "Airport",
   "cat": "Places",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "空港|くうこう",
   "rn": [
    {
@@ -12565,7 +12565,7 @@
   "e": "Weekend",
   "cat": "Time",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "週末|しゅうまつ",
   "rn": [
    {
@@ -12667,7 +12667,7 @@
   "e": "To line up",
   "cat": "Verbs",
   "type": "Verb (G1-ぶ)",
-  "learned": false,
+  "learned": true,
   "id": "並ぶ|ならぶ",
   "rn": [
    {
@@ -13035,7 +13035,7 @@
   "e": "To be troubled",
   "cat": "Verbs",
   "type": "Verb (G1-る)",
-  "learned": false,
+  "learned": true,
   "id": "困る|こまる",
   "rn": [
    {
@@ -13105,7 +13105,7 @@
   "e": "To pull; draw",
   "cat": "Verbs",
   "type": "Verb (G1-く)",
-  "learned": false,
+  "learned": true,
   "id": "引く|ひく",
   "rn": [
    {
@@ -13243,7 +13243,7 @@
   "e": "To take a photo",
   "cat": "Verbs",
   "type": "Verb (G1-る)",
-  "learned": false,
+  "learned": true,
   "id": "撮る|とる",
   "rn": [
    {
@@ -13266,7 +13266,7 @@
   "e": "To take a walk",
   "cat": "Verbs",
   "type": "Verb (する)",
-  "learned": false,
+  "learned": true,
   "id": "散歩する|さんぽする",
   "rn": [
    {
@@ -13360,7 +13360,7 @@
   "e": "To shower",
   "cat": "Verbs",
   "type": "Verb (G2)",
-  "learned": false,
+  "learned": true,
   "id": "浴びる|あびる",
   "rn": [
    {
@@ -13454,7 +13454,7 @@
   "e": "To cross over",
   "cat": "Verbs",
   "type": "Verb (G1-る)",
-  "learned": false,
+  "learned": true,
   "id": "渡る|わたる",
   "rn": [
    {
@@ -13477,7 +13477,7 @@
   "e": "To lose something",
   "cat": "Verbs",
   "type": "Verb (G1-す)",
-  "learned": false,
+  "learned": true,
   "id": "無くす|なくす",
   "rn": [
    {
@@ -13523,7 +13523,7 @@
   "e": "To climb",
   "cat": "Verbs",
   "type": "Verb (G1-る)",
-  "learned": false,
+  "learned": true,
   "id": "登る|のぼる",
   "rn": [
    {
@@ -13569,7 +13569,7 @@
   "e": "To brush; polish",
   "cat": "Verbs",
   "type": "Verb (G1-く)",
-  "learned": false,
+  "learned": true,
   "id": "磨く|みがく",
   "rn": [
    {
@@ -13592,7 +13592,7 @@
   "e": "To stand",
   "cat": "Verbs",
   "type": "Verb (G1-つ)",
-  "learned": false,
+  "learned": true,
   "id": "立つ|たつ",
   "rn": [
    {
@@ -13662,7 +13662,7 @@
   "e": "To take off clothes",
   "cat": "Verbs",
   "type": "Verb (G1-ぐ)",
-  "learned": false,
+  "learned": true,
   "id": "脱ぐ|ぬぐ",
   "rn": [
    {
@@ -13731,7 +13731,7 @@
   "e": "To find",
   "cat": "Verbs",
   "type": "Verb (G2)",
-  "learned": false,
+  "learned": true,
   "id": "見つける|みつける",
   "rn": [
    {
@@ -13823,7 +13823,7 @@
   "e": "To send",
   "cat": "Verbs",
   "type": "Verb (G1-る)",
-  "learned": false,
+  "learned": true,
   "id": "送る|おくる",
   "rn": [
    {
@@ -14118,7 +14118,7 @@
   "e": "Garden; yard",
   "cat": "Weather & Nature",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "庭|にわ",
   "rn": [
    {
@@ -14211,6 +14211,29 @@
     "r": [
      "あき"
     ]
+   }
+  ]
+ },
+ {
+  "k": "連れる",
+  "h": "つれる",
+  "r": "tsureru",
+  "e": "To have (a person) with you; to bring along",
+  "cat": "Verbs",
+  "type": "Verb (G2)",
+  "learned": true,
+  "id": "連れる|つれる",
+  "rn": [
+   {
+    "t": "k",
+    "s": "連",
+    "r": [
+     "つ"
+    ]
+   },
+   {
+    "t": "f",
+    "s": "れる"
    }
   ]
  }
