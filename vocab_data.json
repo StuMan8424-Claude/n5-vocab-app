@@ -9275,7 +9275,7 @@
   "e": "Stomach",
   "cat": "Body Parts",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "お腹|おなか",
   "rn": [
    {
@@ -9298,7 +9298,7 @@
   "e": "Body",
   "cat": "Body Parts",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "体|からだ",
   "rn": [
    {
@@ -9981,7 +9981,7 @@
   "e": "Guitar",
   "cat": "General",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "ギター|ギター"
  },
  {
@@ -10860,7 +10860,7 @@
   "e": "Song",
   "cat": "General",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "歌|うた",
   "rn": [
    {
@@ -12488,7 +12488,7 @@
   "e": "Evening; late afternoon",
   "cat": "Time",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "夕方|ゆうがた",
   "rn": [
    {
@@ -12507,7 +12507,7 @@
   "e": "Night; evening",
   "cat": "Time",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "夜|よる",
   "rn": [
    {
@@ -12546,7 +12546,7 @@
   "e": "Noon; daytime",
   "cat": "Time",
   "type": "Noun",
-  "learned": false,
+  "learned": true,
   "id": "昼|ひる",
   "rn": [
    {
@@ -12966,7 +12966,7 @@
   "e": "To blow",
   "cat": "Verbs",
   "type": "Verb (G1-く)",
-  "learned": false,
+  "learned": true,
   "id": "吹く|ふく",
   "rn": [
    {
@@ -13012,7 +13012,7 @@
   "e": "To bloom",
   "cat": "Verbs",
   "type": "Verb (G1-く)",
-  "learned": false,
+  "learned": true,
   "id": "咲く|さく",
   "rn": [
    {
@@ -13128,7 +13128,7 @@
   "e": "To play (instrument)",
   "cat": "Verbs",
   "type": "Verb (G1-く)",
-  "learned": false,
+  "learned": true,
   "id": "弾く|ひく",
   "rn": [
    {
@@ -13289,7 +13289,7 @@
   "e": "To sing",
   "cat": "Verbs",
   "type": "Verb (G1-う)",
-  "learned": false,
+  "learned": true,
   "id": "歌う|うたう",
   "rn": [
    {
@@ -14034,7 +14034,7 @@
   "e": "To fly",
   "cat": "Verbs",
   "type": "Verb (G1-ぶ)",
-  "learned": false,
+  "learned": true,
   "id": "飛ぶ|とぶ",
   "rn": [
    {
@@ -14156,7 +14156,7 @@
   "e": "To be sunny; clear up",
   "cat": "Weather & Nature",
   "type": "Verb (G2)",
-  "learned": false,
+  "learned": true,
   "id": "晴れる|はれる",
   "rn": [
    {
@@ -14179,7 +14179,7 @@
   "e": "To become cloudy",
   "cat": "Weather & Nature",
   "type": "Verb (G1-る)",
-  "learned": false,
+  "learned": true,
   "id": "曇る|くもる",
   "rn": [
    {
